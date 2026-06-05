@@ -1,0 +1,11 @@
+PREFIX aiact: <https://w3id.org/hsu-aut/aiact#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# CQ4: Which document provides the information required for deploying a
+#      high-risk AI system under Article 13?
+SELECT ?document ?label ?provision WHERE {
+  ?document rdfs:subClassOf aiact:Document ;
+            rdfs:label ?label ;
+            aiact:sourceProvision ?provision .
+  FILTER(CONTAINS(STR(?provision), "Article 13"))
+}

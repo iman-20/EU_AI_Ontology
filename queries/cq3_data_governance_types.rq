@@ -1,0 +1,10 @@
+PREFIX aiact: <https://w3id.org/hsu-aut/aiact#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+
+# CQ3: Data types subject to data governance obligations under Article 10
+SELECT ?datatype ?label WHERE {
+  aiact:governsDataType rdfs:range ?root .
+  ?datatype rdfs:subClassOf+ ?root ;
+            rdfs:label ?label .
+}

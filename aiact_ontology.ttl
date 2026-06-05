@@ -1,0 +1,554 @@
+@prefix aiact: <https://w3id.org/hsu-aut/aiact#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:   <http://purl.org/dc/terms/> .
+
+<https://w3id.org/hsu-aut/aiact> a owl:Ontology ;
+    dct:title "An Ontology of the EU Artificial Intelligence Act (Articles 9-15)"@en ;
+    dct:description "TBox representation of the certification-related concepts and obligations of Regulation (EU) 2024/1689, with per-concept traceability to EUR-Lex via rdfs:isDefinedBy."@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:sourceProvision a owl:AnnotationProperty ;
+    rdfs:label "source provision"@en ;
+    rdfs:comment "The specific provision of Regulation (EU) 2024/1689 from which the concept is derived."@en .
+
+# ===== Core Classes =====
+aiact:AISystem a owl:Class ;
+    rdfs:label "AI System"@en ;
+    rdfs:comment "A machine-based system designed to operate with varying levels of autonomy that may exhibit adaptiveness and that infers from inputs how to generate outputs."@en ;
+    aiact:sourceProvision "Article 3(1)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:HighRiskAISystem a owl:Class ;
+    rdfs:subClassOf aiact:AISystem ;
+    rdfs:label "High-Risk AI System"@en ;
+    rdfs:comment "An AI system classified as high-risk under Article 6 and therefore subject to the requirements of Chapter III, Section 2 (Articles 9-15)."@en ;
+    aiact:sourceProvision "Article 6"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:GeneralPurposeAISystem a owl:Class ;
+    rdfs:subClassOf aiact:AISystem ;
+    rdfs:label "General-Purpose AI System"@en ;
+    rdfs:comment "An AI system based on a general-purpose AI model and capable of serving a variety of purposes."@en ;
+    aiact:sourceProvision "Article 3(66)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:Operator a owl:Class ;
+    rdfs:label "Operator"@en ;
+    rdfs:comment "A provider, product manufacturer, deployer, authorised representative, importer or distributor."@en ;
+    aiact:sourceProvision "Article 3(8)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:Provider a owl:Class ;
+    rdfs:subClassOf aiact:Operator ;
+    rdfs:label "Provider"@en ;
+    rdfs:comment "A natural or legal person that develops an AI system or has it developed and places it on the market or puts it into service under its own name or trademark."@en ;
+    aiact:sourceProvision "Article 3(3)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:Deployer a owl:Class ;
+    rdfs:subClassOf aiact:Operator ;
+    rdfs:label "Deployer"@en ;
+    rdfs:comment "A natural or legal person using an AI system under its authority, except for personal non-professional use."@en ;
+    aiact:sourceProvision "Article 3(4)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:AuthorisedRepresentative a owl:Class ;
+    rdfs:subClassOf aiact:Operator ;
+    rdfs:label "Authorised Representative"@en ;
+    rdfs:comment "A natural or legal person located in the Union mandated by a provider to carry out obligations on its behalf."@en ;
+    aiact:sourceProvision "Article 3(5)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:Importer a owl:Class ;
+    rdfs:subClassOf aiact:Operator ;
+    rdfs:label "Importer"@en ;
+    rdfs:comment "A natural or legal person located in the Union that places on the market an AI system bearing the name of a third-country provider."@en ;
+    aiact:sourceProvision "Article 3(6)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:Distributor a owl:Class ;
+    rdfs:subClassOf aiact:Operator ;
+    rdfs:label "Distributor"@en ;
+    rdfs:comment "A natural or legal person in the supply chain, other than the provider or importer, that makes an AI system available on the market."@en ;
+    aiact:sourceProvision "Article 3(7)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:ConformityAssessment a owl:Class ;
+    rdfs:label "Conformity Assessment"@en ;
+    rdfs:comment "The process of demonstrating whether the requirements for a high-risk AI system have been fulfilled."@en ;
+    aiact:sourceProvision "Article 3(20)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:ConformityAssessmentBody a owl:Class ;
+    rdfs:label "Conformity Assessment Body"@en ;
+    rdfs:comment "A body that performs third-party conformity assessment activities, including testing, certification and inspection."@en ;
+    aiact:sourceProvision "Article 3(21)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:CEMarking a owl:Class ;
+    rdfs:label "CE Marking"@en ;
+    rdfs:comment "A marking by which a provider indicates that a high-risk AI system is in conformity with the Regulation."@en ;
+    aiact:sourceProvision "Article 48"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:SubstantialModification a owl:Class ;
+    rdfs:label "Substantial Modification"@en ;
+    rdfs:comment "A change to an AI system after its placing on the market that affects compliance with the requirements or modifies the intended purpose."@en ;
+    aiact:sourceProvision "Article 3(23)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:IntendedPurpose a owl:Class ;
+    rdfs:label "Intended Purpose"@en ;
+    rdfs:comment "The use for which an AI system is intended by the provider, including the specific context and conditions of use."@en ;
+    aiact:sourceProvision "Article 3(12)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:PlacingOnTheMarket a owl:Class ;
+    rdfs:label "Placing on the Market"@en ;
+    rdfs:comment "The first making available of an AI system on the Union market."@en ;
+    aiact:sourceProvision "Article 3(9)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:PerformanceMetric a owl:Class ;
+    rdfs:label "Performance Metric"@en ;
+    rdfs:comment "An abstract measure used to express required performance properties such as accuracy, robustness and cybersecurity."@en ;
+    aiact:sourceProvision "Article 15"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+# ===== Data Classes =====
+aiact:Data a owl:Class ;
+    rdfs:label "Data"@en ;
+    rdfs:comment "An abstract superclass for data entities used across the AI system lifecycle."@en ;
+    aiact:sourceProvision "Article 10"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:DataSet a owl:Class ;
+    rdfs:subClassOf aiact:Data ;
+    rdfs:label "Data Set"@en ;
+    rdfs:comment "An abstract superclass for structured collections of data used to develop a high-risk AI system."@en ;
+    aiact:sourceProvision "Article 10(2)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:TrainingData a owl:Class ;
+    rdfs:subClassOf aiact:DataSet ;
+    rdfs:label "Training Data"@en ;
+    rdfs:comment "Data used to train a high-risk AI system, subject to the data governance requirements of Article 10."@en ;
+    aiact:sourceProvision "Article 10(2)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:ValidationData a owl:Class ;
+    rdfs:subClassOf aiact:DataSet ;
+    rdfs:label "Validation Data"@en ;
+    rdfs:comment "Data used to validate a high-risk AI system, subject to the data governance requirements of Article 10."@en ;
+    aiact:sourceProvision "Article 10(2)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:TestData a owl:Class ;
+    rdfs:subClassOf aiact:DataSet ;
+    rdfs:label "Test Data"@en ;
+    rdfs:comment "Data used to test a high-risk AI system, subject to the data governance requirements of Article 10."@en ;
+    aiact:sourceProvision "Article 10(2)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:InputData a owl:Class ;
+    rdfs:subClassOf aiact:Data ;
+    rdfs:label "Input Data"@en ;
+    rdfs:comment "Data provided to or directly acquired by an AI system on the basis of which it produces an output."@en ;
+    aiact:sourceProvision "Article 3(33)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:PersonalData a owl:Class ;
+    rdfs:subClassOf aiact:Data ;
+    rdfs:label "Personal Data"@en ;
+    rdfs:comment "Personal data as defined in Regulation (EU) 2016/679, processed in the context of an AI system."@en ;
+    aiact:sourceProvision "Article 3(46)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:BiometricData a owl:Class ;
+    rdfs:subClassOf aiact:PersonalData ;
+    rdfs:label "Biometric Data"@en ;
+    rdfs:comment "Personal data resulting from specific technical processing relating to physical, physiological or behavioural characteristics."@en ;
+    aiact:sourceProvision "Article 3(34)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+# ===== Document Classes =====
+aiact:Document a owl:Class ;
+    rdfs:label "Document"@en ;
+    rdfs:comment "An abstract superclass for the formal documentation artefacts required by the Regulation."@en ;
+    aiact:sourceProvision "Article 11"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:TechnicalDocumentation a owl:Class ;
+    rdfs:subClassOf aiact:Document ;
+    rdfs:label "Technical Documentation"@en ;
+    rdfs:comment "The documentation demonstrating that a high-risk AI system complies with the requirements, drawn up in accordance with Annex IV."@en ;
+    aiact:sourceProvision "Article 11 / Annex IV"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:InstructionsForUse a owl:Class ;
+    rdfs:subClassOf aiact:Document ;
+    rdfs:label "Instructions for Use"@en ;
+    rdfs:comment "Information provided to the deployer describing the characteristics, capabilities and limitations of a high-risk AI system."@en ;
+    aiact:sourceProvision "Article 13"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:EUDeclarationOfConformity a owl:Class ;
+    rdfs:subClassOf aiact:Document ;
+    rdfs:label "EU Declaration of Conformity"@en ;
+    rdfs:comment "A declaration drawn up by the provider stating that a high-risk AI system meets the requirements of the Regulation."@en ;
+    aiact:sourceProvision "Article 47"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:Log a owl:Class ;
+    rdfs:subClassOf aiact:Document ;
+    rdfs:label "Log"@en ;
+    rdfs:comment "An automatically generated record of events over the lifetime of a high-risk AI system."@en ;
+    aiact:sourceProvision "Article 12"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:RiskManagementDocumentation a owl:Class ;
+    rdfs:subClassOf aiact:Document ;
+    rdfs:label "Risk Management Documentation"@en ;
+    rdfs:comment "Documentation of the risk management system and its outcomes for a high-risk AI system."@en ;
+    aiact:sourceProvision "Article 9 / Annex IV"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:Certificate a owl:Class ;
+    rdfs:subClassOf aiact:Document ;
+    rdfs:label "Certificate"@en ;
+    rdfs:comment "A certificate issued by a notified body attesting the conformity of a high-risk AI system."@en ;
+    aiact:sourceProvision "Article 44"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+# ===== Requirement Classes (Art. 9-15) =====
+aiact:Requirement a owl:Class ;
+    rdfs:label "Requirement"@en ;
+    rdfs:comment "An abstract superclass for the requirements that high-risk AI systems must comply with (Chapter III, Section 2)."@en ;
+    aiact:sourceProvision "Article 8"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:RiskManagementSystem a owl:Class ;
+    rdfs:subClassOf aiact:Requirement ;
+    rdfs:label "Risk Management System"@en ;
+    rdfs:comment "A continuous, iterative process to identify, evaluate and mitigate risks of a high-risk AI system throughout its lifecycle."@en ;
+    aiact:sourceProvision "Article 9"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:DataAndDataGovernance a owl:Class ;
+    rdfs:subClassOf aiact:Requirement ;
+    rdfs:label "Data and Data Governance"@en ;
+    rdfs:comment "The requirement that training, validation and test data meet quality criteria and appropriate data governance practices."@en ;
+    aiact:sourceProvision "Article 10"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:TechnicalDocumentationRequirement a owl:Class ;
+    rdfs:subClassOf aiact:Requirement ;
+    rdfs:label "Technical Documentation Requirement"@en ;
+    rdfs:comment "The obligation to draw up and keep up to date the technical documentation of a high-risk AI system."@en ;
+    aiact:sourceProvision "Article 11"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:RecordKeeping a owl:Class ;
+    rdfs:subClassOf aiact:Requirement ;
+    rdfs:label "Record-Keeping"@en ;
+    rdfs:comment "The requirement that a high-risk AI system technically allows for the automatic recording of events (logging)."@en ;
+    aiact:sourceProvision "Article 12"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:TransparencyObligation a owl:Class ;
+    rdfs:subClassOf aiact:Requirement ;
+    rdfs:label "Transparency and Provision of Information"@en ;
+    rdfs:comment "The requirement that the operation of a high-risk AI system is sufficiently transparent to enable deployers to interpret and use its output."@en ;
+    aiact:sourceProvision "Article 13"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:HumanOversight a owl:Class ;
+    rdfs:subClassOf aiact:Requirement ;
+    rdfs:label "Human Oversight"@en ;
+    rdfs:comment "The requirement that high-risk AI systems can be effectively overseen by natural persons during the period of use."@en ;
+    aiact:sourceProvision "Article 14"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:AccuracyRobustnessCybersecurity a owl:Class ;
+    rdfs:subClassOf aiact:Requirement ;
+    rdfs:label "Accuracy, Robustness and Cybersecurity"@en ;
+    rdfs:comment "The requirement that high-risk AI systems achieve appropriate levels of accuracy, robustness and cybersecurity."@en ;
+    aiact:sourceProvision "Article 15"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:RiskManagementMeasure a owl:Class ;
+    rdfs:subClassOf aiact:RiskManagementSystem ;
+    rdfs:label "Risk Management Measure"@en ;
+    rdfs:comment "A measure adopted to address identified risks within the risk management system."@en ;
+    aiact:sourceProvision "Article 9(2)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:DataGovernancePractice a owl:Class ;
+    rdfs:subClassOf aiact:DataAndDataGovernance ;
+    rdfs:label "Data Governance Practice"@en ;
+    rdfs:comment "A data governance and management practice applied to training, validation and test data sets."@en ;
+    aiact:sourceProvision "Article 10(2)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:HumanOversightMeasure a owl:Class ;
+    rdfs:subClassOf aiact:HumanOversight ;
+    rdfs:label "Human Oversight Measure"@en ;
+    rdfs:comment "A measure that enables natural persons to oversee a high-risk AI system, e.g. a stop button or human review."@en ;
+    aiact:sourceProvision "Article 14(4)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:CybersecurityMeasure a owl:Class ;
+    rdfs:subClassOf aiact:AccuracyRobustnessCybersecurity ;
+    rdfs:label "Cybersecurity Measure"@en ;
+    rdfs:comment "A technical solution to ensure the resilience of a high-risk AI system against attempts to alter its use or performance."@en ;
+    aiact:sourceProvision "Article 15(5)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+# ===== Risk Sub-concepts =====
+aiact:RiskComponent a owl:Class ;
+    rdfs:label "Risk Component"@en ;
+    rdfs:comment "An abstract superclass for the constituent concepts of risk used in risk management."@en ;
+    aiact:sourceProvision "Article 9"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:RiskSource a owl:Class ;
+    rdfs:subClassOf aiact:RiskComponent ;
+    rdfs:label "Risk Source"@en ;
+    rdfs:comment "An element which alone or in combination has the potential to give rise to risk."@en ;
+    aiact:sourceProvision "Article 9(2)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:Consequence a owl:Class ;
+    rdfs:subClassOf aiact:RiskComponent ;
+    rdfs:label "Consequence"@en ;
+    rdfs:comment "A foreseeable outcome arising from a risk source."@en ;
+    aiact:sourceProvision "Article 9(2)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:Impact a owl:Class ;
+    rdfs:subClassOf aiact:RiskComponent ;
+    rdfs:label "Impact"@en ;
+    rdfs:comment "An effect of a consequence on health, safety or fundamental rights."@en ;
+    aiact:sourceProvision "Article 9(2)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+# ===== General-Purpose AI Concepts =====
+aiact:GeneralPurposeAIModel a owl:Class ;
+    rdfs:label "General-Purpose AI Model"@en ;
+    rdfs:comment "An AI model that displays significant generality and is capable of competently performing a wide range of distinct tasks."@en ;
+    aiact:sourceProvision "Article 3(63)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:GeneralPurposeAIModelWithSystemicRisk a owl:Class ;
+    rdfs:subClassOf aiact:GeneralPurposeAIModel ;
+    rdfs:label "General-Purpose AI Model with Systemic Risk"@en ;
+    rdfs:comment "A general-purpose AI model with high-impact capabilities that may pose systemic risk at Union level."@en ;
+    aiact:sourceProvision "Article 51"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:SystemicRisk a owl:Class ;
+    rdfs:label "Systemic Risk"@en ;
+    rdfs:comment "A risk specific to the high-impact capabilities of general-purpose AI models, with significant impact on the Union market."@en ;
+    aiact:sourceProvision "Article 3(65)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+# ===== Object Properties =====
+aiact:hasIntendedPurpose a owl:ObjectProperty ;
+    rdfs:label "has intended purpose"@en ;
+    rdfs:domain aiact:AISystem ;
+    rdfs:range aiact:IntendedPurpose ;
+    rdfs:comment "Relates an AI system to its intended purpose."@en ;
+    aiact:sourceProvision "Article 3(12)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:hasOperator a owl:ObjectProperty ;
+    rdfs:label "has operator"@en ;
+    rdfs:domain aiact:AISystem ;
+    rdfs:range aiact:Operator ;
+    rdfs:comment "Relates an AI system to an operator involved in its lifecycle."@en ;
+    aiact:sourceProvision "Article 3(8)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:isProvidedBy a owl:ObjectProperty ;
+    rdfs:label "is provided by"@en ;
+    rdfs:domain aiact:AISystem ;
+    rdfs:range aiact:Provider ;
+    rdfs:comment "Relates an AI system to its provider."@en ;
+    aiact:sourceProvision "Article 3(3)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:isDeployedBy a owl:ObjectProperty ;
+    rdfs:label "is deployed by"@en ;
+    rdfs:domain aiact:AISystem ;
+    rdfs:range aiact:Deployer ;
+    rdfs:comment "Relates an AI system to its deployer."@en ;
+    aiact:sourceProvision "Article 3(4)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:undergoesConformityAssessment a owl:ObjectProperty ;
+    rdfs:label "undergoes conformity assessment"@en ;
+    rdfs:domain aiact:HighRiskAISystem ;
+    rdfs:range aiact:ConformityAssessment ;
+    rdfs:comment "Relates a high-risk AI system to the conformity assessment it must undergo before being placed on the market."@en ;
+    aiact:sourceProvision "Article 43"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:assessesSystem a owl:ObjectProperty ;
+    rdfs:label "assesses system"@en ;
+    rdfs:domain aiact:ConformityAssessment ;
+    rdfs:range aiact:HighRiskAISystem ;
+    rdfs:comment "Relates a conformity assessment to the high-risk AI system it evaluates."@en ;
+    aiact:sourceProvision "Article 43"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:conductsConformityAssessment a owl:ObjectProperty ;
+    rdfs:label "conducts conformity assessment"@en ;
+    rdfs:domain aiact:Provider ;
+    rdfs:range aiact:ConformityAssessment ;
+    rdfs:comment "Relates the provider responsible for conducting the conformity assessment to that assessment."@en ;
+    aiact:sourceProvision "Article 16 / 43"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:bearsCEMarking a owl:ObjectProperty ;
+    rdfs:label "bears CE marking"@en ;
+    rdfs:domain aiact:HighRiskAISystem ;
+    rdfs:range aiact:CEMarking ;
+    rdfs:comment "Relates a high-risk AI system to the CE marking affixed to indicate conformity."@en ;
+    aiact:sourceProvision "Article 48"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:triggersNewConformityAssessment a owl:ObjectProperty ;
+    rdfs:label "triggers new conformity assessment"@en ;
+    rdfs:domain aiact:SubstantialModification ;
+    rdfs:range aiact:ConformityAssessment ;
+    rdfs:comment "Captures that a substantial modification triggers a new conformity assessment."@en ;
+    aiact:sourceProvision "Article 43(4)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:mustFulfill a owl:ObjectProperty ;
+    rdfs:label "must fulfill"@en ;
+    rdfs:domain aiact:HighRiskAISystem ;
+    rdfs:range aiact:Requirement ;
+    rdfs:comment "Relates a high-risk AI system to a requirement it must fulfill before being placed on the market."@en ;
+    aiact:sourceProvision "Article 8"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:implementsRiskManagementSystem a owl:ObjectProperty ;
+    rdfs:label "implements risk management system"@en ;
+    rdfs:domain aiact:Provider ;
+    rdfs:range aiact:RiskManagementSystem ;
+    rdfs:comment "Relates a provider to the risk management system it must establish for a high-risk AI system."@en ;
+    aiact:sourceProvision "Article 9"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:appliesMeasure a owl:ObjectProperty ;
+    rdfs:label "applies measure"@en ;
+    rdfs:domain aiact:RiskManagementSystem ;
+    rdfs:range aiact:RiskManagementMeasure ;
+    rdfs:comment "Relates a risk management system to a measure it applies."@en ;
+    aiact:sourceProvision "Article 9(2)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:governsDataType a owl:ObjectProperty ;
+    rdfs:label "governs data type"@en ;
+    rdfs:domain aiact:DataAndDataGovernance ;
+    rdfs:range aiact:Data ;
+    rdfs:comment "Relates the data governance obligation to the data types it governs."@en ;
+    aiact:sourceProvision "Article 10"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:requiresDocumentation a owl:ObjectProperty ;
+    rdfs:label "requires documentation"@en ;
+    rdfs:domain aiact:Requirement ;
+    rdfs:range aiact:Document ;
+    rdfs:comment "Relates a requirement to the documentation that evidences its fulfilment."@en ;
+    aiact:sourceProvision "Article 11"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:specifiesHumanOversight a owl:ObjectProperty ;
+    rdfs:label "specifies human oversight"@en ;
+    rdfs:domain aiact:HumanOversight ;
+    rdfs:range aiact:HumanOversightMeasure ;
+    rdfs:comment "Relates the human oversight requirement to the oversight measures it specifies."@en ;
+    aiact:sourceProvision "Article 14(4)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:hasDataCategory a owl:ObjectProperty ;
+    rdfs:label "has data category"@en ;
+    rdfs:domain aiact:DataSet ;
+    rdfs:range aiact:Data ;
+    rdfs:comment "Relates a data set to the data category it belongs to (alignment point to operational data)."@en ;
+    aiact:sourceProvision "Article 10"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:usesData a owl:ObjectProperty ;
+    rdfs:label "uses data"@en ;
+    rdfs:domain aiact:AISystem ;
+    rdfs:range aiact:Data ;
+    rdfs:comment "Relates an AI system to the data it uses."@en ;
+    aiact:sourceProvision "Article 10"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:hasDocumentation a owl:ObjectProperty ;
+    rdfs:label "has documentation"@en ;
+    rdfs:domain aiact:HighRiskAISystem ;
+    rdfs:range aiact:Document ;
+    rdfs:comment "Relates a high-risk AI system to a documentation artefact about it."@en ;
+    aiact:sourceProvision "Article 11"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:documentsSystem a owl:ObjectProperty ;
+    rdfs:label "documents system"@en ;
+    rdfs:domain aiact:Document ;
+    rdfs:range aiact:HighRiskAISystem ;
+    rdfs:comment "Relates a documentation artefact to the high-risk AI system it documents."@en ;
+    aiact:sourceProvision "Article 11"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:recordsEvent a owl:ObjectProperty ;
+    rdfs:label "records event"@en ;
+    rdfs:domain aiact:RecordKeeping ;
+    rdfs:range aiact:Log ;
+    rdfs:comment "Relates the record-keeping requirement to the log in which events are recorded."@en ;
+    aiact:sourceProvision "Article 12"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:declaresConformity a owl:ObjectProperty ;
+    rdfs:label "declares conformity"@en ;
+    rdfs:domain aiact:EUDeclarationOfConformity ;
+    rdfs:range aiact:HighRiskAISystem ;
+    rdfs:comment "Relates an EU declaration of conformity to the high-risk AI system it concerns."@en ;
+    aiact:sourceProvision "Article 47"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:hasConsequence a owl:ObjectProperty ;
+    rdfs:label "has consequence"@en ;
+    rdfs:domain aiact:RiskSource ;
+    rdfs:range aiact:Consequence ;
+    rdfs:comment "Relates a risk source to a foreseeable consequence."@en ;
+    aiact:sourceProvision "Article 9(2)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:hasImpact a owl:ObjectProperty ;
+    rdfs:label "has impact"@en ;
+    rdfs:domain aiact:Consequence ;
+    rdfs:range aiact:Impact ;
+    rdfs:comment "Relates a consequence to its impact on health, safety or fundamental rights."@en ;
+    aiact:sourceProvision "Article 9(2)"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+aiact:posesSystemicRisk a owl:ObjectProperty ;
+    rdfs:label "poses systemic risk"@en ;
+    rdfs:domain aiact:GeneralPurposeAIModelWithSystemicRisk ;
+    rdfs:range aiact:SystemicRisk ;
+    rdfs:comment "Relates a general-purpose AI model with high-impact capabilities to the systemic risk it poses."@en ;
+    aiact:sourceProvision "Article 51"@en ;
+    rdfs:isDefinedBy <http://data.europa.eu/eli/reg/2024/1689/oj> .
+
+# ===== Disjointness of top-level categories =====
+[] a owl:AllDisjointClasses ;
+   owl:members ( aiact:AISystem aiact:Operator aiact:Document aiact:Data aiact:Requirement aiact:RiskComponent ) .

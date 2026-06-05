@@ -1,0 +1,12 @@
+PREFIX aiact: <https://w3id.org/hsu-aut/aiact#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# CQ5: Which artefact records events of a high-risk AI system under Article 12?
+# Returns the logging artefact (Log), the record-keeping structure that records
+# into it (domain of recordsEvent), and the legal source provision.
+SELECT ?recordKeeping ?artefact ?artefactLabel ?provision WHERE {
+  aiact:recordsEvent rdfs:domain ?recordKeeping ;
+                     rdfs:range  ?artefact ;
+                     aiact:sourceProvision ?provision .
+  ?artefact rdfs:label ?artefactLabel .
+}

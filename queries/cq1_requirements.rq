@@ -1,0 +1,11 @@
+PREFIX aiact: <https://w3id.org/hsu-aut/aiact#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+
+# CQ1: Requirements a high-risk AI system must fulfill (Art. 9-15)
+SELECT ?requirement ?label ?provision WHERE {
+  ?requirement rdfs:subClassOf aiact:Requirement ;
+               rdfs:label ?label ;
+               aiact:sourceProvision ?provision .
+}
+ORDER BY ?provision

@@ -1,0 +1,11 @@
+PREFIX aiact: <https://w3id.org/hsu-aut/aiact#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl:  <http://www.w3.org/2002/07/owl#>
+
+# CQ2: Actors responsible for conducting a conformity assessment
+SELECT ?actor ?label WHERE {
+  { aiact:conductsConformityAssessment rdfs:domain ?actor . }
+  UNION
+  { VALUES ?actor { aiact:ConformityAssessmentBody } }
+  ?actor rdfs:label ?label .
+}
